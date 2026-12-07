@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NONAME — Lua Obfuscator</title>
+<meta name="description" content="NONAME — Lua obfuscator ที่ประมวลผลในเครื่องคุณ ไม่มีการอัปโหลด ไม่มีโฆษณา">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NONAME">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.5 4.6 13.4h6l-1 8.1 8.8-11.1h-6z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="m6.5 7 1 13h9l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.8h.01"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><rect x="5" y="16" width="14" height="5" rx="1.6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/><path d="M12 14v2.5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.2V4h7.3l9.7 9.7-7.3 7.3z"/><circle cx="7.8" cy="7.8" r="1.4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.7-8.5 4.7-8.5-4.7z"/><path d="m3.5 12.3 8.5 4.7 8.5-4.7"/><path d="m3.5 16.5 8.5 4.7 8.5-4.7"/></symbol>
+  <symbol id="i-compress" viewBox="0 0 24 24"><path d="m4 4 6 6M4 10V4h6"/><path d="m20 4-6 6M20 10V4h-6"/><path d="m4 20 6-6M4 14v6h6"/><path d="m20 20-6-6M20 14v6h-6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M5.2 14.5a8 8 0 1 0 1.5-8.2L4 10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19.5 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 20h18.4z"/><path d="M12 9.5v4.5"/><path d="M12 17.2h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.2c0 4.1 3 7.5 7 9.3 4-1.8 7-5.2 7-9.3V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M6.2 9.2C4.4 9.2 3 10.5 3 12s1.4 2.8 3.2 2.8c3 0 5.8-5.6 8.8-5.6 1.8 0 3.2 1.3 3.2 2.8s-1.4 2.8-3.2 2.8c-3 0-5.8-5.6-8.8-5.6z"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7.5-4.5 4.5L8 16.5"/><path d="m16 7.5 4.5 4.5L16 16.5"/><path d="m13.5 4-3 16"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13.5 6.5 5.5 5.5-5.5 5.5"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="icons/icon-192.png" width="30" height="30" alt="">
+      <div class="brand-text">
+        <div class="brand-name">NONAME</div>
+        <div class="brand-sub">LUA OBFUSCATOR</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="installBtn" type="button" data-tip="ติดตั้งเป็นแอป" aria-label="ติดตั้งเป็นแอป" hidden>
+        <svg><use href="#i-install"/></svg>
+      </button>
+      <button class="icon-btn" id="infoBtn" type="button" data-tip="เกี่ยวกับ NONAME" aria-label="เกี่ยวกับ NONAME">
+        <svg><use href="#i-info"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="options" aria-label="ตัวเลือกการ obfuscate">
+      <span class="options-label">PROTECT</span>
+      <button class="opt is-on" id="optStrings" type="button" aria-pressed="true" data-tip="เข้ารหัสข้อความ (Strings)" aria-label="เข้ารหัสข้อความ">
+        <svg><use href="#i-lock"/></svg><span class="sr-only">เข้ารหัสข้อความ</span>
+      </button>
+      <button class="opt is-on" id="optRename" type="button" aria-pressed="true" data-tip="เปลี่ยนชื่อตัวแปร (Rename)" aria-label="เปลี่ยนชื่อตัวแปร">
+        <svg><use href="#i-tag"/></svg><span class="sr-only">เปลี่ยนชื่อตัวแปร</span>
+      </button>
+      <button class="opt is-on" id="optJunk" type="button" aria-pressed="true" data-tip="ใส่โค้ดหลอก (Junk code)" aria-label="ใส่โค้ดหลอก">
+        <svg><use href="#i-layers"/></svg><span class="sr-only">ใส่โค้ดหลอก</span>
+      </button>
+      <button class="opt is-on" id="optMinify" type="button" aria-pressed="true" data-tip="บีบอัดโค้ด (Minify)" aria-label="บีบอัดโค้ด">
+        <svg><use href="#i-compress"/></svg><span class="sr-only">บีบอัดโค้ด</span>
+      </button>
+      <span class="options-sep" aria-hidden="true"></span>
+      <button class="opt opt-ghost" id="resetBtn" type="button" data-tip="รีเซ็ตตัวเลือก" aria-label="รีเซ็ตตัวเลือก">
+        <svg><use href="#i-reset"/></svg><span class="sr-only">รีเซ็ตตัวเลือก</span>
+      </button>
+      <span class="options-note" id="optNote">STR · REN · JNK · MIN</span>
+    </section>
+
+    <section class="workspace" aria-label="พื้นที่ทำงาน">
+      <div class="pane" id="inPane">
+        <div class="pane-head">
+          <span class="pane-title">SOURCE</span>
+          <span class="pane-meta" id="inMeta">0 B</span>
+          <div class="pane-actions">
+            <button class="icon-btn" id="uploadBtn" type="button" data-tip="เปิดไฟล์ .lua" aria-label="เปิดไฟล์ Lua">
+              <svg><use href="#i-upload"/></svg>
+            </button>
+            <button class="icon-btn" id="pasteBtn" type="button" data-tip="วางจากคลิปบอร์ด" aria-label="วางจากคลิปบอร์ด">
+              <svg><use href="#i-clipboard"/></svg>
+            </button>
+            <button class="icon-btn" id="clearBtn" type="button" data-tip="ล้างทั้งหมด" aria-label="ล้างทั้งหมด">
+              <svg><use href="#i-trash"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="editor">
+          <div class="gutter" id="inGutter" aria-hidden="true">1</div>
+          <div class="code-wrap">
+            <pre class="code-hl" id="inHl" aria-hidden="true"></pre>
+            <textarea class="code-input" id="inCode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="โค้ด Lua ต้นฉบับ" placeholder="-- วางโค้ด Lua ที่นี่"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="run-col">
+        <button class="run-btn" id="runBtn" type="button" data-tip="Obfuscate — Ctrl+Enter" aria-label="Obfuscate">
+          <svg><use href="#i-bolt"/></svg>
+        </button>
+      </div>
+
+      <div class="pane" id="outPane">
+        <div class="pane-head">
+          <span class="pane-title">OUTPUT</span>
+          <span class="pane-meta" id="outMeta">0 B</span>
+          <div class="pane-actions">
+            <button class="icon-btn" id="copyBtn" type="button" data-tip="คัดลอกผลลัพธ์" aria-label="คัดลอกผลลัพธ์">
+              <svg><use href="#i-copy"/></svg>
+            </button>
+            <button class="icon-btn" id="downloadBtn" type="button" data-tip="ดาวน์โหลด .lua" aria-label="ดาวน์โหลดไฟล์ Lua">
+              <svg><use href="#i-download"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="editor">
+          <div class="gutter" id="outGutter" aria-hidden="true">1</div>
+          <div class="code-wrap">
+            <pre class="code-hl" id="outHl" aria-hidden="true"></pre>
+            <textarea class="code-input" id="outCode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" readonly aria-label="โค้ด Lua ที่ obfuscate แล้ว" placeholder="-- ผลลัพธ์จะแสดงที่นี่"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <div class="status-left">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">READY</span>
+      <span class="status-sep">/</span>
+      <span class="status-local">LOCAL ONLY · NO UPLOAD</span>
+    </div>
+    <div class="status-right">
+      <span id="statIn">IN 0 B</span>
+      <span id="statOut">OUT 0 B</span>
+      <span id="statTime">0 MS</span>
+    </div>
+  </footer>
+</div>
+
+<input type="file" id="fileInput" accept=".lua,.luau,.txt,text/plain" hidden>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg id="toastIcon"><use href="#i-check"/></svg>
+  <span id="toastText"></span>
+</div>
+
+<dialog class="sheet" id="infoDialog" aria-labelledby="infoTitle">
+  <div class="sheet-head">
+    <div class="sheet-title-wrap">
+      <div class="sheet-kicker">ABOUT</div>
+      <h2 class="sheet-title" id="infoTitle">NONAME</h2>
+    </div>
+    <button class="icon-btn" id="closeInfo" type="button" aria-label="ปิด">
+      <svg><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <p class="sheet-lead">Lua obfuscator ที่ทำงานในเบราว์เซอร์ของคุณทั้งหมด โค้ดไม่ถูกส่งไปที่ใด</p>
+    <div class="feature">
+      <svg><use href="#i-shield"/></svg>
+      <div><b>ในเครื่อง 100%</b><span>ประมวลผลด้วย JavaScript ในเครื่องคุณ ไม่มีเซิร์ฟเวอร์ ไม่มีใครเห็นโค้ด</span></div>
+    </div>
+    <div class="feature">
+      <svg><use href="#i-infinity"/></svg>
+      <div><b>ฟรี ไม่มีโฆษณา</b><span>ไม่มีล็อกอิน ไม่มีโฆษณา และไม่คิดค่าบริการจากตัวเว็บ</span></div>
+    </div>
+    <div class="feature">
+      <svg><use href="#i-device"/></svg>
+      <div><b>เต็มจอแบบแอป</b><span>ติดตั้งลงหน้าจอหลัก แล้วเปิดใช้งานโดยไม่มี UI ของเบราว์เซอร์</span></div>
+    </div>
+    <div class="feature">
+      <svg><use href="#i-code"/></svg>
+      <div><b>คีย์ลัด</b><span>Ctrl / Cmd + Enter เพื่อ obfuscate</span></div>
+    </div>
+    <p class="sheet-foot">v1.0 · NONAME OBFUSCATOR</p>
+  </div>
+</dialog>
+
+<noscript><div class="noscript">ต้องเปิดใช้งาน JavaScript เพื่อใช้ NONAME</div></noscript>
+
+<script src="obf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
