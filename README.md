@@ -42,7 +42,7 @@ icons/                ไอคอนแอปและ favicon
 
 ## เผยแพร่ด้วย GitHub Pages
 
-Workflow ใน `.github/workflows/pages.yml` เผยแพร่ไฟล์ static เมื่อ push ไปยัง `main` หรือสั่ง deploy เองจากแท็บ Actions โดยส่งขึ้นเฉพาะไฟล์ที่จำเป็นต่อหน้าเว็บ
+GitHub Pages ใช้ไฟล์ static จาก root ของ branch `main` โดยตรง ไฟล์ `.nojekyll` ปิดการประมวลผล Jekyll เพื่อให้ไฟล์แอปทำงานเป็น static site
 
 ที่อยู่เว็บจะเป็น `https://<ชื่อบัญชี>.github.io/<ชื่อ-repository>/` โดย GitHub Pages ให้โฮสต์ static site ฟรีสำหรับ repository สาธารณะตามเงื่อนไขของ GitHub การให้บริการฟรีตลอดไปหรือ uptime แบบถาวรรับประกันไม่ได้
 
